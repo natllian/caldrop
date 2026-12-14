@@ -1,0 +1,7 @@
+.env
+.env.*
+.photon
+Dockerfile
+.dockerignore
+*.ics
+test

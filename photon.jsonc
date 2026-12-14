@@ -1,0 +1,95 @@
+{
+  "$schema": "https://photon.codes/schema/template/v1.json",
+  "specVersion": 1,
+  "compatibilityDate": "2026-10-13",
+
+  "name": "caldrop",
+  "version": "0.1.0",
+  "title": "CalDrop",
+  "description": "Text a flyer photo, screenshot, email, or quick note and get back a ready-to-add .ics calendar card right in your chat.",
+  "icon": "./icon.svg",
+  "categories": ["calendar", "productivity", "assistant"],
+  "author": { "name": "Nathan Lian", "url": "https://github.com/natllian" },
+  "license": "MIT",
+  "links": {
+    "docs": "./README.md",
+  },
+
+  "channels": [
+    { "type": "imessage", "lines": ["shared", "dedicated"], "defaultLine": "shared" },
+    { "type": "telegram" },
+    { "type": "sms" },
+    { "type": "email" },
+  ],
+
+  // Receives signed Standard Webhooks deliveries from Photon.
+  "delivery": {
+    "type": "webhook",
+    "path": "/photon/webhook",
+    "signature": "standard-webhooks",
+  },
+
+  "bindings": {
+    "PHOTON_PROJECT_ID": "photon.project.id",
+    "PHOTON_API_KEY": "photon.project.secret",
+    "PHOTON_API_URL": "photon.api.url",
+    "PHOTON_WEBHOOK_SECRET": "photon.webhook.secret",
+    "PHOTON_ALLOWED_USERS": "photon.owner.phones",
+  },
+
+  "vars": {
+    "OPENROUTER_API_KEY": {
+      "type": "secret",
+      "title": "OpenRouter API key",
+      "description": "Optional on Vercel (which signs in to Vercel AI Gateway automatically). Set this on Railway or locally to route model calls through OpenRouter.",
+      "required": false,
+      "link": "https://openrouter.ai/settings/keys",
+      "placeholder": "sk-or-v1-…",
+      "pattern": "^sk-or-",
+    },
+    "DEFAULT_TIMEZONE": {
+      "type": "string",
+      "title": "Default time zone",
+      "description": "IANA time zone used when a message does not specify one (for example America/Los_Angeles or Asia/Shanghai). Defaults to UTC.",
+      "required": false,
+      "placeholder": "America/Los_Angeles",
+    },
+    "MODEL": {
+      "type": "string",
+      "title": "Model",
+      "description": "Vision-capable model ID for Vercel AI Gateway or OpenRouter. Defaults to openai/gpt-5-mini.",
+      "required": false,
+      "advanced": true,
+      "link": "https://vercel.com/ai-gateway/models",
+      "placeholder": "openai/gpt-5-mini",
+    },
+    "AI_GATEWAY_API_KEY": {
+      "type": "secret",
+      "title": "AI Gateway API key",
+      "description": "Optional Vercel AI Gateway key when running off Vercel (such as on Railway).",
+      "required": false,
+      "advanced": true,
+      "link": "https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys&title=AI+Gateway+API+Keys",
+    },
+    "ALLOWED_SENDERS": {
+      "type": "string",
+      "title": "Allowed senders",
+      "description": "Optional comma-separated E.164 phone numbers or emails allowed on dedicated lines or non-iMessage channels. Leave empty to answer everyone on those channels.",
+      "required": false,
+      "advanced": true,
+      "placeholder": "+14155550123, you@example.com",
+    },
+  },
+
+  "hosts": {
+    "vercel": { "environments": ["production"] },
+    "railway": {
+      "build": { "type": "dockerfile", "path": "Dockerfile" },
+    },
+  },
+
+  "selfRun": {
+    "guide": "./README.md#run-it-yourself",
+    "envFile": ".env",
+  },
+}

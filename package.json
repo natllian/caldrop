@@ -1,0 +1,35 @@
+{
+  "name": "caldrop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Text a flyer photo, screenshot, email, or quick note and get back a ready-to-add .ics calendar card right in your chat.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=.env src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node --env-file-if-exists=.env dist/server.js",
+    "try": "tsx --env-file-if-exists=.env src/cli.ts",
+    "test": "tsx --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "@openrouter/ai-sdk-provider": "^3.1.0",
+    "@photon-ai/api": "^0.12.0",
+    "@vercel/functions": "^4.0.0",
+    "ai": "^7.1.5",
+    "heif2jpeg": "^0.1.7",
+    "hono": "^5.0.2",
+    "timezones-ical-library": "^3.2.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  }
+}

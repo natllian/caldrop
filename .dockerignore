@@ -1,0 +1,10 @@
+node_modules
+dist
+.git
+.env
+.env.*
+.photon
+.vercel
+*.ics
+test
+.DS_Store
