@@ -9,7 +9,7 @@ Built for [Photon 2.0](https://photon.codes) across **iMessage, Telegram, SMS, a
 - **Multimodal input:** Reads event posters and iPhone photos (HEIC is converted to JPEG), ticket/itinerary screenshots, voice transcripts, forwarded emails (including subject + attachments), and plain text.
 - **Native calendar cards:** Compiles strict RFC 5545 `.ics` files (`text/calendar`) deterministically in TypeScript — proper UTF-8 75-octet line folding, time zones, all-day exclusive dates, reminders (`VALARM`), recurrence rules (`RRULE`) with tzdata `VTIMEZONE` rules so repeating events keep their local time across daylight saving, and multi-event bundles.
 - **Tap-to-update follow-ups:** Reply *"move it to Friday 4pm"* or *"cancel the coffee"* and CalDrop sends a new `.ics` with the same `UID` and a higher `SEQUENCE`, so opening it updates or cancels your event. It can change only events it sent in the chat's last 20 messages; for an older one it says so, and you edit it in your calendar app. No database required.
-- **Zero-config on Vercel, one key elsewhere:** Deploys to **Vercel** (authenticating to Vercel AI Gateway automatically — deploy without keys), **Railway**, or locally. On Vercel, model calls use your team's [AI Gateway credits](https://vercel.com/docs/ai-gateway/pricing), and Vercel asks for a credit card on file before it spends even the free credit; until then CalDrop answers every message with an error.
+- **Model access** — Set `OPENROUTER_API_KEY` to use OpenRouter. If you leave it blank on Vercel, CalDrop uses your team's [AI Gateway credits](https://vercel.com/docs/ai-gateway/pricing). The team needs a [valid payment method](https://vercel.com/docs/ai-gateway/getting-started) even for free credits. On Railway or locally, set either `OPENROUTER_API_KEY` or `AI_GATEWAY_API_KEY`.
 
 ## How it works
 
@@ -38,8 +38,8 @@ The new message, its images, and the text of the chat's last 20 messages are sen
 | `PHOTON_API_URL` | No | `https://api.photon.codes` | Photon API origin (no `/v1`). |
 | `PHOTON_ALLOWED_USERS` | No | — | Comma-separated or JSON array of owner handles (filled in by Photon on shared iMessage lines). |
 | `ALLOWED_SENDERS` | No | — | Extra allowed phone numbers (E.164) or emails. Empty with an empty `PHOTON_ALLOWED_USERS` answers everyone. |
-| `OPENROUTER_API_KEY` | Off Vercel | — | Routes model calls through OpenRouter. Set this or `AI_GATEWAY_API_KEY` on Railway or locally. |
-| `AI_GATEWAY_API_KEY` | Off Vercel | — | Vercel AI Gateway key for running off Vercel. |
+| `OPENROUTER_API_KEY` | Off Vercel without an AI Gateway key | — | Sends model calls to OpenRouter. Leave blank on Vercel to use your team's AI Gateway. |
+| `AI_GATEWAY_API_KEY` | Off Vercel without OpenRouter | — | Authenticates requests to Vercel AI Gateway on Railway or locally. |
 | `DEFAULT_TIMEZONE` | No | `UTC` | Default IANA time zone (e.g. `America/Los_Angeles`, `Asia/Shanghai`). |
 | `MODEL` | No | `openai/gpt-5-mini` | Vision-capable model ID. |
 

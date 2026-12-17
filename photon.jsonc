@@ -41,7 +41,7 @@
     "OPENROUTER_API_KEY": {
       "type": "secret",
       "title": "OpenRouter API key",
-      "description": "Optional on Vercel (which signs in to Vercel AI Gateway automatically). Set this on Railway or locally to route model calls through OpenRouter.",
+      "description": "Enter an OpenRouter key or leave this blank on Vercel to use your team's AI Gateway, which requires a valid payment method even for free credits. On Railway or locally, set this key or an AI Gateway key.",
       "required": false,
       "link": "https://openrouter.ai/settings/keys",
       "placeholder": "sk-or-v1-…",
@@ -66,7 +66,7 @@
     "AI_GATEWAY_API_KEY": {
       "type": "secret",
       "title": "AI Gateway API key",
-      "description": "Optional Vercel AI Gateway key when running off Vercel (such as on Railway).",
+      "description": "Use this key on Railway or locally if you don't use OpenRouter. The Vercel team that owns the key needs a valid payment method even for free credits.",
       "required": false,
       "advanced": true,
       "link": "https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys&title=AI+Gateway+API+Keys",
