@@ -11,6 +11,8 @@ Built for [Photon 2.0](https://photon.codes) across **iMessage, Telegram, SMS, a
 - **Tap-to-update follow-ups:** Reply *"move it to Friday 4pm"* or *"cancel the coffee"* and CalDrop sends a new `.ics` with the same `UID` and a higher `SEQUENCE`, so opening it updates or cancels your event. It can change only events it sent in the chat's last 20 messages; for an older one it says so, and you edit it in your calendar app. No database required.
 - **Model access** — Set `OPENROUTER_API_KEY` to use OpenRouter. If you leave it blank on Vercel, CalDrop uses your team's [AI Gateway credits](https://vercel.com/docs/ai-gateway/pricing). The team needs a [valid payment method](https://vercel.com/docs/ai-gateway/getting-started) even for free credits. On Railway or locally, set either `OPENROUTER_API_KEY` or `AI_GATEWAY_API_KEY`.
 
+If neither key is set on Railway, the agent stays online and replies with a setup reminder. Add `OPENROUTER_API_KEY` or `AI_GATEWAY_API_KEY` in the Railway service variables and redeploy.
+
 ## How it works
 
 1. `POST /photon/webhook` verifies the Standard Webhooks signature on the raw body, responds `204` immediately (`webhook.ping` succeeds in milliseconds), and processes the message in the background (`waitUntil` on Vercel).
