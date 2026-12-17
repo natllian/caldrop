@@ -4,7 +4,7 @@
   "compatibilityDate": "2026-10-13",
 
   "name": "caldrop",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "title": "CalDrop",
   "description": "Text a flyer photo, screenshot, email, or quick note and get back a ready-to-add .ics calendar card right in your chat.",
   "icon": "./icon.svg",
