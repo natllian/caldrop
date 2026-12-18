@@ -1,4 +1,4 @@
-import { canonicalTimezone, resolveTimezone } from "./env.js";
+import { canonicalTimezone, railwaySetupHint, resolveTimezone } from "./env.js";
 import { compileCalendar, newEventUid, type CompiledCalendar, type CompiledEvent } from "./ics.js";
 import type { EventExtractor } from "./extract.js";
 import { HISTORY_MESSAGES, type ConversationTarget, type PhotonAdapter, type PriorEventRef } from "./photon.js";
@@ -104,6 +104,12 @@ export async function handleInboundMessage(
     replyToMessageId: inbound.messageId,
   };
   const defaultTimezone = resolveTimezone(deps.defaultTimezone);
+
+  const setupHint = railwaySetupHint();
+  if (setupHint) {
+    await deps.photon.sendReply(target, setupHint);
+    return { action: "chat", reply: setupHint };
+  }
 
   await deps.photon.markRead(target);
   await deps.photon.setTyping(target, true);

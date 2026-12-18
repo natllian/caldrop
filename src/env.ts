@@ -59,6 +59,13 @@ export function modelSettings(): ModelSettings {
   };
 }
 
+export function railwaySetupHint(): string | undefined {
+  if (!process.env.RAILWAY_PROJECT_ID || process.env.VERCEL || process.env.VERCEL_OIDC_TOKEN?.trim()) return;
+  const { openRouterApiKey, aiGatewayApiKey } = modelSettings();
+  if (openRouterApiKey || aiGatewayApiKey) return;
+  return "CalDrop needs a model key. Set OPENROUTER_API_KEY or AI_GATEWAY_API_KEY in Railway service variables, then redeploy.";
+}
+
 export function parseHandleList(raw: string | undefined): string[] {
   const trimmed = raw?.trim();
   if (!trimmed) return [];

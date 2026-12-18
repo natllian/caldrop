@@ -4,7 +4,7 @@
   "compatibilityDate": "2026-10-13",
 
   "name": "caldrop",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "title": "CalDrop",
   "description": "Text a flyer photo, screenshot, email, or quick note and get back a ready-to-add .ics calendar card right in your chat.",
   "icon": "./icon.svg",
@@ -41,7 +41,7 @@
     "OPENROUTER_API_KEY": {
       "type": "secret",
       "title": "OpenRouter API key",
-      "description": "Enter an OpenRouter key or leave this blank on Vercel to use your team's AI Gateway, which requires a valid payment method even for free credits. On Railway or locally, set this key or an AI Gateway key.",
+      "description": "Needed on Railway. On Vercel, enter an OpenRouter key or leave this blank to use your team's AI Gateway, which requires a valid payment method even for free credits.",
       "required": false,
       "link": "https://openrouter.ai/settings/keys",
       "placeholder": "sk-or-v1-…",
