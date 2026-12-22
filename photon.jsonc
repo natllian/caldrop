@@ -4,7 +4,7 @@
   "compatibilityDate": "2026-10-13",
 
   "name": "caldrop",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "title": "CalDrop",
   "description": "Text a flyer photo, screenshot, email, or quick note and get back a ready-to-add .ics calendar card right in your chat.",
   "icon": "./icon.svg",
@@ -25,6 +25,7 @@
   // Receives signed Standard Webhooks deliveries from Photon.
   "delivery": {
     "type": "webhook",
+    "apiVersion": "2026-07-01",
     "path": "/photon/webhook",
     "signature": "standard-webhooks",
   },
